@@ -43,6 +43,7 @@ void ABasicPlayer::Tick(float DeltaTime)
 }
 
 // Called to bind functionality to input
+//에셋과 코드를 이어주는 역할
 void ABasicPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -61,8 +62,9 @@ void ABasicPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 
 	}
 }
-
-
+//move랑 look함수가 없으면? 안움직임.
+//이유: 언리얼 엔진은 사용자가 키를 눌렀다는 신호(IA_Move)는 받지만, 그 신호를 받았을 때 
+//"어떤 물리적인 힘을 줄지" 적힌 지시서(Move 함수)가 없기 때문입니다.
 
 void ABasicPlayer::Move(const FInputActionValue& Value)
 {
@@ -82,6 +84,7 @@ void ABasicPlayer::Move(const FInputActionValue& Value)
 	FVector CameraRightInFloor = UKismetMathLibrary::GetRightVector(CameraRotationInFloor);
 
 	//입력값만큼 이동(X는 앞뒤, Y는 좌우
+	//앞이랑 오른쪽만 알면 나머지 방향은  -를 통해 구할 수 있음 -> 기저 벡터 개념
 	AddMovementInput(CameraForwardInFloor * Direction.X);
 
 	AddMovementInput(CameraRightInFloor, Direction.Y); //
@@ -90,7 +93,7 @@ void ABasicPlayer::Move(const FInputActionValue& Value)
 
 
 }
-
+//카메라 시점 돌리는 로직
 void ABasicPlayer::Look(const FInputActionValue& Value)
 {
 	FVector2D RotationDirection = Value.Get<FVector2D>();
